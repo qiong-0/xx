@@ -129,7 +129,7 @@ install_core() {
 
     if [[ "$CLIENT_TYPE" == "0" ]]; then
         local latest_url
-        latest_url=$(curl -s https://api.github.com/repos/SagerNet/sing-box/releases/latest | grep -o '"tag_name": "[^"]*"' | cut -d'"' -f4)
+        latest_url=$(curl -sI https://github.com/SagerNet/sing-box/releases/latest | grep -i '^location:' | sed -E 's|.*/tag/([^[:space:]]+).*|\1|' | tr -d '\r')
         [[ -z $latest_url ]] && error "无法获取 sing-box 最新版本，请检查网络或 GitHub API 访问"
         local version=${latest_url#v}
         local download_url="https://github.com/SagerNet/sing-box/releases/download/${latest_url}/sing-box-${version}-linux-${ARCH}.tar.gz"
@@ -142,7 +142,7 @@ install_core() {
         ok "sing-box 安装完成: $($CORE_BIN version | head -n1)"
     else
         local latest_url
-        latest_url=$(curl -s https://api.github.com/repos/MetaCubeX/mihomo/releases/latest | grep -o '"tag_name": "[^"]*"' | cut -d'"' -f4)
+        latest_url=$(curl -sI https://github.com/MetaCubeX/mihomo/releases/latest | grep -i '^location:' | sed -E 's|.*/tag/([^[:space:]]+).*|\1|' | tr -d '\r')
         [[ -z $latest_url ]] && error "无法获取 mihomo 最新版本，请检查网络或 GitHub API 访问"
         local download_url="https://github.com/MetaCubeX/mihomo/releases/download/${latest_url}/mihomo-linux-${ARCH}-${latest_url}.gz"
         info "下载 mihomo: $download_url"
